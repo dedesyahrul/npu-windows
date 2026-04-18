@@ -27,7 +27,7 @@ The easiest way currently to bridge local tools to Open WebUI is to use the `mcp
 If you have an MCP server running on port 3001 on your Windows machine:
 
 ### 3. Configure Open WebUI
-1.  Go to **[http://localhost:3000](http://localhost:3000)**.
+1.  Go to **[http://localhost:3030](http://localhost:3030)**.
 2.  Click on your profile icon -> **Settings**.
 3.  Go to **Admin Settings** -> **Connections** (or **External Tools**).
 4.  Look for the **MCP** section.

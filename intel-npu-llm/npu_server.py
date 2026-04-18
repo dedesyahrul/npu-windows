@@ -899,7 +899,7 @@ if __name__ == "__main__":
     )
     
     # Use PORT environment variable as default if available
-    default_port = int(os.environ.get("PORT", 8000))
+    default_port = int(os.environ.get("PORT", 8090))
     parser.add_argument("--port", type=int, default=default_port, help=f"Port to run server on (default: {default_port})")
     parser.add_argument("--list", action="store_true", help="List available models and exit")
     args = parser.parse_args()

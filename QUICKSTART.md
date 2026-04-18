@@ -53,14 +53,14 @@ Llama 2, Llama 3, and Llama 3.2 require accepting the license and a HF token.
 Wait for the ready message:
 ```
 ✓ 'qwen1.5-1.8b' ready on Intel NPU!
-Server starting! Visit: http://localhost:8000
+Server starting! Visit: http://localhost:8090
 ```
 
 ---
 
 ## Step 3: Open the Built-in UI
 
-Open your browser and go to: **http://localhost:8000**
+Open your browser and go to: **http://localhost:8090**
 
 You'll see a full chat interface with:
 - Real-time NPU status (Idle / Busy)
@@ -79,7 +79,7 @@ cd intel-npu-llm
 docker compose up -d
 ```
 
-Then open **http://localhost:3000**
+Then open **http://localhost:3030**
 
 ---
 
@@ -93,7 +93,7 @@ Then open **http://localhost:3000**
 .\start_backend.bat --models "qwen1.5-1.8b,qwen1.5-4b"
 
 # Use a different port
-.\start_backend.bat --port 8001
+.\start_backend.bat --port 9090
 
 # List all available models
 .\start_backend.bat --list
@@ -106,10 +106,10 @@ Then open **http://localhost:3000**
 If you have Open WebUI or N8N running elsewhere on your network:
 
 1. Find your Windows IP: run `ipconfig` in PowerShell
-2. Set the **API Base URL** to: `http://<YOUR-IP>:8000/v1`
+2. Set the **API Base URL** to: `http://<YOUR-IP>:8090/v1`
 3. Set the **API Key** to: `sk-dummy` *(any value works)*
 
-> **Firewall note**: Allow port 8000 through Windows Firewall for remote access.
+> **Firewall note**: Allow port 8090 through Windows Firewall for remote access.
 
 ---
 
@@ -131,7 +131,7 @@ If you have Open WebUI or N8N running elsewhere on your network:
 
 **Port already in use?**
 ```powershell
-.\start_backend.bat --port 8001
+.\start_backend.bat --port 9090
 # or kill all Python processes:
 Get-Process python* | Stop-Process -Force
 ```

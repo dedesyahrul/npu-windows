@@ -6,7 +6,7 @@ Run Large Language Models on your Intel Core Ultra NPU with an OpenAI-compatible
 
 - **NPU Acceleration**: Leverage Intel's Neural Processing Unit for power-efficient AI
 - **OpenAI-Compatible API**: Works with any OpenAI client (Open WebUI, LangChain, N8N)
-- **Built-in Chat UI**: Beautiful dark-mode interface at `http://localhost:8000` — no Docker needed
+- **Built-in Chat UI**: Beautiful dark-mode interface at `http://localhost:8090` — no Docker needed
 - **Multi-Model Support**: Load and switch between multiple models from the UI
 - **Conversation History**: Full multi-turn context management
 - **Markdown Rendering**: Clean formatting for code blocks, lists, and structured output
@@ -92,9 +92,9 @@ List all available models:
 .\start_backend.bat --list
 ```
 
-Change the server port (if 8000 is occupied):
+Change the server port (if 8090 is occupied):
 ```powershell
-.\start_backend.bat --port 8001
+.\start_backend.bat --port 9090
 ```
 
 Mixed usage:
@@ -120,7 +120,7 @@ docker compose up -d
 ### 4. Access the Interface
 
 #### Built-in Chat UI (No Docker Required)
-Open **http://localhost:8000** in your browser for a full-featured chat interface:
+Open **http://localhost:8090** in your browser for a full-featured chat interface:
 - Real-time NPU status with animated indicators (Connecting, Busy, Idle)
 - Model selector dropdown (loaded models populate automatically)
 - Conversation history with multi-turn context
@@ -130,7 +130,7 @@ Open **http://localhost:8000** in your browser for a full-featured chat interfac
 - Live token counter for the entire session
 
 #### API Endpoints
-- `/` — Built-in Chat UI
+- `/` — Built-in Chat UI (http://localhost:8090)
 - `/v1/chat/completions` — OpenAI Chat Completions API (Open WebUI, LangChain, curl)
 - `/v1/responses` — OpenAI Responses API (N8N)
 - `/v1/models` — List loaded models
@@ -143,13 +143,13 @@ If you already have Open WebUI running elsewhere (e.g., on a homelab server), co
 
 1. **In Open WebUI**: Go to **Settings → Connections → OpenAI API**
 2. **Add a new connection** with these settings:
-   - **API Base URL**: `http://<YOUR-WINDOWS-PC-IP>:8000/v1`
+   - **API Base URL**: `http://<YOUR-WINDOWS-PC-IP>:8090/v1`
    - **API Key**: `sk-dummy` (any value works, the NPU server doesn't validate keys)
 3. **Save** and your NPU models will appear in the model dropdown
 
 > **Tip**: Find your Windows IP with `ipconfig` in PowerShell. Use your local network IP (e.g., `192.168.1.x`).
 
-> **Firewall Note**: You may need to allow port 8000 through Windows Firewall for remote connections.
+> **Firewall Note**: You may need to allow port 8090 through Windows Firewall for remote connections.
 
 ### 6. Connect N8N (Optional)
 
@@ -158,7 +158,7 @@ To use your NPU server with N8N workflows:
 1. **In N8N**: Add an **OpenAI** node to your workflow
 2. **Configure credentials**:
    - **API Key**: `sk-dummy` (any value)
-   - **Base URL**: `http://<YOUR-WINDOWS-PC-IP>:8000/v1`
+   - **Base URL**: `http://<YOUR-WINDOWS-PC-IP>:8090/v1`
 3. **Select model**: Use one of the loaded model IDs (e.g., `qwen1.5-1.8b`)
 
 > **Note**: N8N uses the `/v1/responses` API endpoint, which is fully supported.
@@ -284,7 +284,7 @@ All models below are **officially verified** for Intel NPU via ipex-llm:
 |----------|-------|-------------|
 | `IPEX_LLM_NPU_MTL` | `1` | Required for Meteor Lake (Core Ultra Series 1) |
 | `HF_HOME` | path | Hugging Face cache directory |
-| `PORT` | `8001` | Default port for the server |
+| `PORT` | `8090` | Default port for the server |
 
 ### Processor-Specific Settings
 
@@ -333,7 +333,7 @@ Models are stored in two locations:
 | **HuggingFace Cache** | Original downloaded models | `%USERPROFILE%\.cache\huggingface\hub\` |
 | **NPU Cache** | Compiled NPU-optimized models | `intel-npu-llm\npu_model_cache\` |
 
-> **Tip**: The built-in chat UI at `http://localhost:8000` shows total model disk usage live in the header (disk icon chip).
+> **Tip**: The built-in chat UI at `http://localhost:8090` shows total model disk usage live in the header (disk icon chip).
 
 ### Space Usage (Approximate)
 

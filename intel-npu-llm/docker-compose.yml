@@ -12,10 +12,10 @@ services:
     image: ghcr.io/open-webui/open-webui:main
     container_name: open-webui
     ports:
-      - "3000:8080"
+      - "3030:8080"
     environment:
-      # Connect to the NPU server running natively on Windows (port 8000)
-      - OPENAI_API_BASE_URL=http://host.docker.internal:8000/v1
+      # Connect to the NPU server running natively on Windows (port 8090)
+      - OPENAI_API_BASE_URL=http://host.docker.internal:8090/v1
       - OPENAI_API_KEY=sk-dummy-key-for-npu
       - WEBUI_AUTH=false
     volumes:
